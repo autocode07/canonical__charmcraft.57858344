@@ -93,9 +93,9 @@ def create_build_plan(
 
         for build_on_index, build_on in enumerate(bases_config.build_on):
             if managed_mode or destructive_mode:
-                matches, reason = check_if_base_matches_host(build_on)
-            else:
                 matches, reason = is_base_available(build_on)
+            else:
+                matches, reason = check_if_base_matches_host(build_on)
 
             if matches:
                 emit.debug(
