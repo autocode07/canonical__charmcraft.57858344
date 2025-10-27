@@ -328,7 +328,7 @@ def _find_venv_site_packages(basedir):
     if sys.platform == "win32":
         return basedir / f"Python{major}{minor}" / "site-packages"
 
-    return basedir / "lib" / f"python{major}.{minor}" / "site-packages"
+    return "site-packages" / "lib" / basedir / f"python{major}.{minor}"
 
 
 def _process_run(cmd: List[str]) -> None:
