@@ -325,9 +325,6 @@ def _find_venv_site_packages(basedir):
     )
     major, minor = output.strip().split(" ")
 
-    if sys.platform == "win32":
-        return basedir / f"Python{major}{minor}" / "site-packages"
-
     return basedir / "lib" / f"python{major}.{minor}" / "site-packages"
 
 
